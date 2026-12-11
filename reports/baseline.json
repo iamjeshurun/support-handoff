@@ -1,0 +1,65 @@
+{
+  "cases_status": "draft-for-review",
+  "corpus_manifest": {
+    "docs": {
+      "insightpulse/README.md": "73b88ece4d738351a40c54cdbfdd9653e6966076c9bd27d60609a773849762fc",
+      "insightpulse/docs/annotation_guidelines.md": "2b3f16a8f5ea21d5d10092df404b20a74bb2cea66e99fa5139233cd7dd5447ef",
+      "insightpulse/docs/architecture.md": "79eb497ba32613463cdcb2b54e0e47c023c7600babc74f03f1409fb4cfde2b70",
+      "insightpulse/docs/benchmark-results.md": "eedfec7b09837e59163c5b91170b7f9dffa45513d26bc90604e5ec7493b1602b",
+      "insightpulse/docs/case-study-2024.md": "e816983f14e2a04478d3c6f170c0ca9e70c25e33ee149eae9b3527084cef810a",
+      "insightpulse/docs/datasets.md": "e920e7aecba1c717dbaddbaf915ec4a221bd7cb79fd6d94aadc153b801afef39",
+      "insightpulse/docs/deployment.md": "c766cdc95f2148cf698c50da7c1ec549894e86318731b353722899998b039301",
+      "insightpulse/docs/design.md": "fd7b154609cdef1a1d0bc98f5461a96b7764892a4679715ff6eec02c88a16584",
+      "insightpulse/docs/part-1-data-foundation.md": "1c0d4f05ea8718805a0df725b23a003e6c1330bdb2fbf14a5018a03aa6a8bafe",
+      "insightpulse/docs/part-2-modeling.md": "580165c1fad75da48993674c46d02465befdb25802dcb5fc91c912814c9cacc7",
+      "insightpulse/docs/part-3-inference-platform.md": "1731364df43a3c6f636c659b18d00648fd9b23dc2224532ee866986679e5357d",
+      "insightpulse/docs/part-4-dashboard.md": "ba7062f72bf2b270bea17e234718c574b93df5e52ce6f777c3854c9c7d764cc7",
+      "insightpulse/docs/part-5-operations.md": "32a7c50827d548f5ec397d74575204d8a9ecc62b70fa125cb996679092e6fd09",
+      "insightpulse/docs/runbook.md": "701faa2bcc30fadfbddabef281a19f88ad57edf6d420469906d029e2fdd655da",
+      "internship-monitor/README.md": "d082e9022d0b7a2027dc71fb990228b283e357e841bed31e01a566e4e1a8af9a",
+      "internship-monitor/docs/ENGINEERING_LOG.md": "36926c854075329ab7ce810dde5564a6b5aa5fe62ed1550218ccbbddfd2b70fb"
+    },
+    "insightpulse_commit": "49dbf1b",
+    "internship_monitor_commit": "f8e0855"
+  },
+  "dev": {
+    "answer_correctness_rubric": "not applicable: retrieval-only baseline produces no answer",
+    "answerable": 12,
+    "cases": 24,
+    "escalate": 12,
+    "escalation": {
+      "f1": 0.8148148148148148,
+      "fn": 1,
+      "fp": 4,
+      "precision": 0.7333333333333333,
+      "recall": 0.9166666666666666,
+      "threshold": 12.291043847428263,
+      "tp": 11
+    },
+    "mrr": 0.8333333333333334,
+    "recall@1": 0.8333333333333334,
+    "recall@3": 0.8333333333333334,
+    "recall@5": 0.8333333333333334
+  },
+  "heldout": {
+    "answer_correctness_rubric": "not applicable: retrieval-only baseline produces no answer",
+    "answerable": 8,
+    "cases": 16,
+    "escalate": 8,
+    "escalation": {
+      "f1": 0.5882352941176471,
+      "fn": 3,
+      "fp": 4,
+      "precision": 0.5555555555555556,
+      "recall": 0.625,
+      "threshold": 12.291043847428263,
+      "tp": 5
+    },
+    "mrr": 0.625,
+    "recall@1": 0.625,
+    "recall@3": 0.625,
+    "recall@5": 0.625
+  },
+  "retrieval": "SQLite FTS5 BM25, porter tokenizer, 6-line windows, stride 3, OR of terms longer than 2 chars",
+  "threshold_chosen_on": "dev"
+}
