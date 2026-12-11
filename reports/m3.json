@@ -1,0 +1,474 @@
+{
+  "complete_handoffs": 27,
+  "escalated_cases": 27,
+  "ignoring_handoff": {
+    "repeated_queries": 17
+  },
+  "passed": true,
+  "rows": [
+    {
+      "complete_handoff": true,
+      "id": "C01",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C03",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C04",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C05",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C06",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C08",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C11",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C14",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C17",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C18",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C19",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C20",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C21",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C22",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C23",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C24",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "dev",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C26",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C28",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C30",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C31",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C33",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C34",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C35",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C36",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C37",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C38",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 1,
+        "searches": 1
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    },
+    {
+      "complete_handoff": true,
+      "id": "C40",
+      "ignoring_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      },
+      "split": "heldout",
+      "with_handoff": {
+        "evidence_carried": true,
+        "owner_kept": true,
+        "repeated_queries": 0,
+        "searches": 0
+      }
+    }
+  ],
+  "with_handoff": {
+    "evidence_carried": 27,
+    "owner_kept": 27,
+    "repeated_queries": 0
+  }
+}
