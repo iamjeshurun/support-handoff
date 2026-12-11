@@ -21,7 +21,7 @@ def chunks(corpus: Path):
 
 
 def build(corpus: Path) -> sqlite3.Connection:
-    db = sqlite3.connect(":memory:")
+    db = sqlite3.connect(":memory:", check_same_thread=False)  # MCP runs sync tools in worker threads
     db.execute("CREATE VIRTUAL TABLE chunks USING fts5(doc_id UNINDEXED, start UNINDEXED, end UNINDEXED, body, tokenize='porter')")
     db.executemany("INSERT INTO chunks VALUES (?,?,?,?)", chunks(corpus))
     return db

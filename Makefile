@@ -18,3 +18,5 @@ rag:
 	PYTHONPATH=src python -m support_handoff.eval_rag answers --backend $(BACKEND) --retriever $(RETRIEVER) --embedder $(EMBEDDER) $(if $(JUDGE),--judge $(JUDGE))
 rag-report:
 	PYTHONPATH=src python -m support_handoff.eval_rag report
+mcp:
+	PYTHONPATH=src python -m support_handoff.mcp_server
