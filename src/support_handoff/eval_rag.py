@@ -148,7 +148,8 @@ def eval_answers(backend_name: str, retriever_kind: str, embedder: str, judge_na
             import urllib.request
             urllib.request.urlopen(backend.host + "/api/tags", timeout=5).read()
     except (BackendUnavailable, OSError) as e:
-        return {**meta, "skipped": str(e)}
+        diag = os.environ.get("SH_KEY_DIAG")
+        return {**meta, "skipped": str(e) + (f" ({diag})" if diag and backend_name == "openai" else "")}
     judge_backend = make_backend(judge_name) if judge_name else None
     meta["model"] = backend.model
     retriever = get_retriever(retriever_kind, ROOT / "corpus", embedder)

@@ -35,6 +35,12 @@ jobs:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       OPENAI_MODEL: gpt-4.1-mini
       SH_MAX_USD: "0.50"
+      # Booleans only, never values: shows where a key is (or isn't) visible to this job.
+      SH_KEY_DIAG: >-
+        secrets.OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY != '' }}
+        vars.OPENAI_API_KEY=${{ vars.OPENAI_API_KEY != '' }}
+        secrets.OPENAI_KEY=${{ secrets.OPENAI_KEY != '' }}
+        secrets.OPEN_AI_API_KEY=${{ secrets.OPEN_AI_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,6 +52,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: rag-openai, path: reports/rag/answers-openai-*.json}
   ollama:
+    # ~40 min on the CPU runner, so only by hand (Actions -> RAG eval -> Run workflow).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
