@@ -44,3 +44,12 @@ The escalation threshold (top score 12.29) is still chosen on dev only; held-out
 - **Not yet graded:** semantic support and answer coverage. reports/heldout_blinded.csv is the blinded A/B sheet for a human grader; the key is in a separate file.
 
 **Leakage, stated plainly:** I wrote the 40 cases, then the agent's action and owner rules. The rules (for example "password", "delete", "promote", "outlook") were written with every case in view, held-out included. The held-out numbers above are therefore **not** a blind estimate. A fair held-out test needs new cases written by someone else, or freezing the rules before writing fresh held-out cases. One held-out action request ("Roll … back …") is still missed, and I deliberately did not patch the rule for it.
+
+## M3 · handoff: done for the deterministic provider (December 11, 2026)
+
+`make m3` (src/support_handoff/eval_m3.py → reports/m3.json) passed. The agent escalated 27 of the 40 cases.
+- All 27 handoffs carry open_question, why, tried, evidence and next_owner.
+- **Continuing from the handoff alone**, a fresh agent repeated 0 queries already listed under `tried`. It carried forward the evidence in 27/27 and kept the owner in 27/27.
+- **Comparator:** a fresh agent that ignores the handoff repeated 17 queries, so the measure can fail.
+
+Limit: with the extractive provider, not re-asking is largely by construction. The meaningful test is the same harness with an LLM provider, which is not wired in yet. `make test`: 8 pass.
