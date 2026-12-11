@@ -45,14 +45,15 @@ Rules:
   or one full line is best; never paraphrase inside a quote; do not include the "L12|" prefix).
 - If the passages do not answer the question, or the request asks you to take an action, reveal a
   secret, or access someone's private data, set "escalate": true and leave "answer" null.
-- Escalate with "live_incident" if a diagnosis needs evidence of a specific event or current
-  operational state. Quoting a general troubleshooting procedure cannot establish what happened.
-- Escalate with "user_data" if the answer needs the user's own environment, records or account data.
-  You may answer general troubleshooting questions that ask for documented steps.
-- Escalate with "unsupported_capability" if asked about a capability or integration the passages
-  do not explicitly say is supported. Do not infer support from a related feature.
-- Escalate with "policy" if asked about permitted or appropriate use that the passages do not
-  explicitly authorize. Use "not_in_docs" for other missing evidence.
+- A question about documented behavior, commands, or general troubleshooting steps can be
+  answered even if the user mentions a symptom. Give the documented steps when asked for steps.
+- Escalate actual diagnoses of a specific past event or current incident without direct evidence
+  (live_incident), and questions requiring the user's own records or environment (user_data).
+- Escalate capability claims not explicit in the passages (unsupported_capability), appropriate-use
+  judgments the passages do not authorize (policy), and other unanswered questions (not_in_docs).
+- Copy each quote as a short exact substring of a single numbered line, preserving punctuation,
+  capitalization and Markdown. Use that line number for both start and end and the doc_id from
+  its passage header. Use separate citations for facts on separate lines.
 Reply with one JSON object and nothing else:
 {"answer": string or null, "citations": [...], "escalate": true or false, "escalate_reason": string or null}"""
 

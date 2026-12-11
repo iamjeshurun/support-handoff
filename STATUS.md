@@ -77,4 +77,4 @@ Akwasi approved adding a vector store because BM25 measurably misses (held-out r
 
 ## RAG scope gate (December 11, 2026)
 
-The deterministic check was developed from dev cases only. The task description exposed the topics or wording of C36, C38 and C39. No held-out case file questions were inspected or used to choose rules or thresholds. Evaluation results pending GitHub Actions.
+The deterministic check was developed from dev cases only. The task description exposed the topics or wording of C36, C38 and C39. No held-out case file questions were inspected or used to choose rules or thresholds. The initial paid run routed both target dev incidents correctly but answered 7/12 answerable dev cases. The existing citation checker withheld four dev answers. The confirmation revision clarifies one-line exact citations and when documented troubleshooting remains in scope. No checker change was made.
