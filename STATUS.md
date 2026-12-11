@@ -88,7 +88,7 @@ The deterministic check was developed from dev cases only. The task description 
 
 - C14 and C24 now escalate to `tracker-maintainer`. C38 also escalated to `tracker-maintainer`. C36 and C39 were still answered.
 - Newly escalated answerable cases were C10 and C12 on dev and C25 on held-out. Of these, the model escalated C10, and the citation checker withheld C12 and C25. Baseline false positives were C03 and C31. The final run answered C03 and still escalated C31.
-- The final dev run answered 10/12, one fewer than the baseline. The initial candidate answered 7/12, including four dev answers withheld by the checker. The confirmation used the resulting dev citation failures to revise the prompt.
+- The final dev run answered 10/12, one fewer than the baseline. The initial candidate answered 7/12. The checker withheld four of the five remaining answerable dev cases. The confirmation used the resulting dev citation failures to revise the prompt.
 - `make test` passed (26 tests). `make rag-retrieval` and `make rag BACKEND=mock` passed in GitHub Actions, with both BM25 and hybrid mock evaluations.
 - OpenAI spend for this task was **$0.0312** ($0.0157 initial, $0.0155 confirmation). The archived baseline run is separate. Both task runs evaluated all 40 cases with hybrid retrieval and no paid judge.
 - Prior temperature-zero runs varied by 1–2 cases per split. Treat these small score shifts as descriptive. The same author wrote the original cases and rules, so the scores are not blind.
