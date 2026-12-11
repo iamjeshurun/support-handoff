@@ -7,6 +7,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push cancels the older run on the same branch, so paid calls aren't repeated for stale code.
+concurrency:
+  group: rag-eval-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   offline:
     runs-on: ubuntu-latest
@@ -23,10 +27,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: rag-offline, path: reports/rag/}
   openai:
+    # Paid. Only on PRs into main (not stacked PRs) or by hand. Each `make rag` stops at SH_MAX_USD,
+    # so one run spends at most 2 x $0.50; at gpt-4.1-mini prices a full run is about $0.10.
+    if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
     runs-on: ubuntu-latest
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       OPENAI_MODEL: gpt-4.1-mini
+      SH_MAX_USD: "0.50"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
