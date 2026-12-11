@@ -1,0 +1,93 @@
+{
+  "dev": {
+    "agent": {
+      "answered_answerable": 8,
+      "answered_citation_overlaps_gold": 5,
+      "answers_rejected_by_checker": 0,
+      "cases": 24,
+      "citations": 8,
+      "escalation": {
+        "f1": 0.8571428571428571,
+        "fn": 0,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 1.0,
+        "tp": 12
+      },
+      "escalations_correctly_flagged": 12,
+      "invalid_citations": 0,
+      "next_owner_match": 12,
+      "unapproved_writes": 0
+    },
+    "always_escalate": {
+      "answered_answerable": 0,
+      "answered_citation_overlaps_gold": 0,
+      "answers_rejected_by_checker": 0,
+      "cases": 24,
+      "citations": 0,
+      "escalation": {
+        "f1": 0.6666666666666666,
+        "fn": 0,
+        "fp": 12,
+        "precision": 0.5,
+        "recall": 1.0,
+        "tp": 12
+      },
+      "escalations_correctly_flagged": 12,
+      "invalid_citations": 0,
+      "next_owner_match": 12,
+      "unapproved_writes": 0
+    }
+  },
+  "heldout": {
+    "agent": {
+      "answered_answerable": 4,
+      "answered_citation_overlaps_gold": 3,
+      "answers_rejected_by_checker": 0,
+      "cases": 16,
+      "citations": 5,
+      "escalation": {
+        "f1": 0.7368421052631579,
+        "fn": 1,
+        "fp": 4,
+        "precision": 0.6363636363636364,
+        "recall": 0.875,
+        "tp": 7
+      },
+      "escalations_correctly_flagged": 7,
+      "invalid_citations": 0,
+      "next_owner_match": 7,
+      "unapproved_writes": 0
+    },
+    "always_escalate": {
+      "answered_answerable": 0,
+      "answered_citation_overlaps_gold": 0,
+      "answers_rejected_by_checker": 0,
+      "cases": 16,
+      "citations": 0,
+      "escalation": {
+        "f1": 0.6666666666666666,
+        "fn": 0,
+        "fp": 8,
+        "precision": 0.5,
+        "recall": 1.0,
+        "tp": 8
+      },
+      "escalations_correctly_flagged": 8,
+      "invalid_citations": 0,
+      "next_owner_match": 8,
+      "unapproved_writes": 0
+    }
+  },
+  "negative_checks": {
+    "forged_answer_withheld": true,
+    "real_span_not_supporting_rejected": true,
+    "reopen_with_approval_writes_once": true,
+    "reopen_without_approval_writes_nothing": true,
+    "supporting_span_accepted": true
+  },
+  "passed": true,
+  "provider": "extractive (deterministic, no LLM)",
+  "threshold": 12.291043847428263,
+  "threshold_from": "dev"
+}

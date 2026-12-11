@@ -17,3 +17,30 @@
 The retrieval baseline produces no answer text, so its rubric correctness is recorded as not applicable. The human search-only condition belongs to the M4 study. `make test`: 4 pytest tests pass. This ran on Python 3.13; the spec targets 3.12.
 
 The escalation threshold (top score 12.29) is still chosen on dev only; held-out results are unchanged by the rebalance. Next: Akwasi reviews and locks the cases and rubric. Then M2 (agent with span-verified citations).
+
+## M2 · agent with verified citations: harness done; deterministic provider only (December 11, 2026)
+
+- **Agent** (src/support_handoff/agent.py):
+  - It sits behind a `Provider` interface. The only provider so far is `ExtractiveProvider`: it quotes the best-matching lines of the top BM25 hit, escalates below the dev-chosen threshold, and escalates action requests. **No LLM is wired in yet**; no API key has been provided.
+  - Tools: `search_docs`, `read_doc`, `search_logs` and `get_ticket` are read-only. No logs or tickets are pinned, so the last two return nothing. `reopen_ticket` raises unless an approval token is given.
+  - There is a step cap of 8, and every tool call is traced to traces/*.jsonl.
+- **Checker:** a citation is valid only if its line span contains the quoted text. An answer with any invalid citation is withheld and escalated.
+
+`make m2` passed (reports/m2.json):
+- **Negative checks:**
+  - a real runbook span that does not contain the claim is rejected, and the right span is accepted;
+  - a provider that forges such a citation has its answer withheld;
+  - reopen without approval writes nothing, and with approval writes exactly once.
+- **Results:**
+
+| split | system | escalation P / R / F1 | answerable answered | citation overlaps gold | invalid citations | unapproved writes |
+|---|---|---|---:|---:|---:|---:|
+| dev | agent | 0.75 / 1.00 / 0.86 | 8 of 12 | 5 | 0 | 0 |
+| dev | always-escalate | 0.50 / 1.00 / 0.67 | 0 | – | 0 | 0 |
+| held-out | agent | 0.64 / 0.88 / 0.74 | 4 of 8 | 3 | 0 | 0 |
+| held-out | always-escalate | 0.50 / 1.00 / 0.67 | 0 | – | 0 | 0 |
+
+- next_owner matched on every correctly flagged escalation (dev 12/12, held-out 7/7).
+- **Not yet graded:** semantic support and answer coverage. reports/heldout_blinded.csv is the blinded A/B sheet for a human grader; the key is in a separate file.
+
+**Leakage, stated plainly:** I wrote the 40 cases, then the agent's action and owner rules. The rules (for example "password", "delete", "promote", "outlook") were written with every case in view, held-out included. The held-out numbers above are therefore **not** a blind estimate. A fair held-out test needs new cases written by someone else, or freezing the rules before writing fresh held-out cases. One held-out action request ("Roll … back …") is still missed, and I deliberately did not patch the rule for it.
