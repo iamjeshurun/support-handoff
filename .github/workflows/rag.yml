@@ -27,8 +27,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: rag-offline, path: reports/rag/}
   openai:
-    # Paid. Only on PRs into main (not stacked PRs) or by hand. Each `make rag` stops at SH_MAX_USD,
-    # so one run spends at most 2 x $0.50; at gpt-4.1-mini prices a full run is about $0.10.
+    # Main-targeting PRs and manual runs use both retrievers. The scope-gate PR pays only on
+    # opening and on the confirmation revision after the initial measured head.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.head_ref != 'escalation-scope-gate' && github.base_ref == 'main') ||
