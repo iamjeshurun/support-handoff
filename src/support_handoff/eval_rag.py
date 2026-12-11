@@ -179,7 +179,8 @@ def eval_answers(backend_name: str, retriever_kind: str, embedder: str, judge_na
             rows.append(row)
             per_case.append({"id": c["id"], "split": split, "should_escalate": c["should_escalate"], "escalated": r["escalate"],
                              "answer": r["answer"], "rejected_answer": r.get("rejected_answer"),
-                             "why": (r.get("handoff") or {}).get("why"), "citations": r["citations"],
+                             "why": (r.get("handoff") or {}).get("why"),
+                             "next_owner": (r.get("handoff") or {}).get("next_owner"), "citations": r["citations"],
                              "citations_valid": [ch["valid"] for ch in r["citation_checks"]], "judge": row.get("judge"),
                              "latency_s": (r.get("usage") or {}).get("latency_s"), "cost_usd": (r.get("usage") or {}).get("cost_usd")})
         out[split] = score_answers(rows) if rows else None
