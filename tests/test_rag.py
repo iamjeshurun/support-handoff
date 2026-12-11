@@ -97,3 +97,16 @@ def test_vector_and_hybrid_retrieval_offline():
     r = answer(LLMProvider(MockBackend()), "When should the SQLite volume be backed up and its restoration tested?",
                retriever=get_retriever("hybrid", CORPUS, "hash"))
     assert r["answer"] and all(c["valid"] for c in r["citation_checks"])
+
+
+def test_model_errors_are_redacted():
+    from support_handoff.llm import redact
+
+    class Leaky:
+        name, model = "leaky", "leaky"
+
+        def complete(self, m):
+            raise RuntimeError("HTTP 401: Incorrect API key provided: sk-proj-abcdEFGH1234. ")
+    r = answer(LLMProvider(Leaky()), "When should the SQLite volume be backed up and its restoration tested?")
+    assert r["escalate"] and "sk-proj-abcd" not in r["model_error"] and "sk-***" in r["model_error"]
+    assert redact("key sk-proj-x_y-z123456 end") == "key sk-*** end"
