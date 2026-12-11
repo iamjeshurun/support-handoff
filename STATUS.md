@@ -74,3 +74,23 @@ Akwasi approved adding a vector store because BM25 measurably misses (held-out r
   - It is not usable as an answerer at this size. A larger local model on a GPU or Apple Silicon is untested.
 - **Never violated:** 0 unapproved writes on every backend. Every answer that reached the output had span-verified citations.
 - **Still not blind:** the same author wrote the cases, rules and prompt.
+
+## RAG scope gate (December 11, 2026)
+
+The deterministic check was developed from dev cases only. The task description exposed the topics or wording of C36, C38 and C39. No held-out case file questions were inspected or used to choose rules or thresholds. The initial paid run routed both target dev incidents correctly but answered 7/12 answerable dev cases. The existing citation checker withheld four dev answers. The confirmation revision clarifies one-line exact citations and when documented troubleshooting remains in scope. No checker change was made.
+
+### Cloud verification
+
+| Split | Escalation P / R / F1 before | Escalation P / R / F1 after | Answerable cases answered |
+| --- | --- | --- | --- |
+| Dev | 0.91 / 0.83 / 0.87 | 0.86 / 1.00 / 0.92 | 11/12 → 10/12 |
+| Held-out | 0.83 / 0.62 / 0.71 | 0.75 / 0.75 / 0.75 | 7/8 → 6/8 |
+
+- C14 and C24 now escalate to `tracker-maintainer`. C38 also escalated to `tracker-maintainer`. C36 and C39 were still answered.
+- Newly escalated answerable cases were C10 and C12 on dev and C25 on held-out. Of these, the model escalated C10, and the citation checker withheld C12 and C25. Baseline false positives were C03 and C31. The final run answered C03 and still escalated C31.
+- The final dev run answered 10/12, one fewer than the baseline. The initial candidate answered 7/12. The checker withheld four of the five remaining answerable dev cases. The confirmation used the resulting dev citation failures to revise the prompt.
+- `make test` passed (26 tests). `make rag-retrieval` and `make rag BACKEND=mock` passed in GitHub Actions, with both BM25 and hybrid mock evaluations.
+- OpenAI spend for this task was **$0.0312** ($0.0157 initial, $0.0155 confirmation). The archived baseline run is separate. Both task runs evaluated all 40 cases with hybrid retrieval and no paid judge.
+- Prior temperature-zero runs varied by 1–2 cases per split. Treat these small score shifts as descriptive. The same author wrote the original cases and rules, so the scores are not blind.
+
+[Historical baseline](https://github.com/iamjeshurun/support-handoff/actions/runs/48729363994) · [Initial run](https://github.com/iamjeshurun/support-handoff/actions/runs/48805114574) · [Confirmation run](https://github.com/iamjeshurun/support-handoff/actions/runs/48805660558)

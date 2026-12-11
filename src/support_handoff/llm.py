@@ -22,7 +22,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
-from .agent import WORD, Tools, action_gate, escalation
+from .agent import WORD, Tools, action_gate, escalation, scope_gate
 
 # USD per 1M tokens: (input, cached input, output). Standard tier, checked against
 # https://developers.openai.com/api/docs/pricing on 2026-12-11. Unknown models report cost as None.
@@ -45,8 +45,20 @@ Rules:
   or one full line is best; never paraphrase inside a quote; do not include the "L12|" prefix).
 - If the passages do not answer the question, or the request asks you to take an action, reveal a
   secret, or access someone's private data, set "escalate": true and leave "answer" null.
+- A question about documented behavior, commands, or general troubleshooting steps can be
+  answered even if the user mentions a symptom. Give the documented steps when asked for steps.
+- Escalate actual diagnoses of a specific past event or current incident without direct evidence
+  (live_incident), and questions requiring the user's own records or environment (user_data).
+- Escalate capability claims not explicit in the passages (unsupported_capability), appropriate-use
+  judgments the passages do not authorize (policy), and other unanswered questions (not_in_docs).
+- Copy each quote as a short exact substring of a single numbered line, preserving punctuation,
+  capitalization and Markdown. Use that line number for both start and end and the doc_id from
+  its passage header. Use separate citations for facts on separate lines.
 Reply with one JSON object and nothing else:
-{"answer": string or null, "citations": [...], "escalate": true or false, "reason": short string}"""
+{"answer": string or null, "citations": [...], "escalate": true or false, "escalate_reason": string or null}"""
+
+
+ESCALATE_REASONS = ("live_incident", "user_data", "unsupported_capability", "policy", "not_in_docs")
 
 
 def redact(text: str) -> str:
@@ -157,13 +169,13 @@ class MockBackend:
                 if score > best[0]:
                     best = (score, (doc, int(m.group(1))), m.group(2).strip())
         if best[0] < self.min_overlap:
-            out = {"answer": None, "citations": [], "escalate": True, "reason": "passages do not answer"}
+            out = {"answer": None, "citations": [], "escalate": True, "escalate_reason": "not_in_docs"}
         else:
             (d, ln), quote = best[1], best[2]
             if self.forge:
                 ln = ln + 40
             out = {"answer": quote, "citations": [{"doc_id": d, "start": ln, "end": ln, "quote": quote}],
-                   "escalate": False, "reason": "quoted the best-matching line"}
+                   "escalate": False, "escalate_reason": None}
         text = json.dumps(out)
         return text, Usage("mock", self.model, len(user) // 4, 0, len(text) // 4, time.perf_counter() - t)
 
@@ -209,6 +221,9 @@ class LLMProvider:
         why = action_gate(question, tools, tried)
         if why:
             return escalation(question, why, tried, evidence)
+        scope_reason = scope_gate(question)
+        if scope_reason:
+            return escalation(question, scope_reason, tried, evidence)
         query = handoff["open_question"] if handoff else question
         hits = [] if query in tried else tools.search_docs(query, self.k)
         tried.append(query)
@@ -233,7 +248,9 @@ class LLMProvider:
         if parsed is None:
             out = escalation(question, "model output was not valid JSON", tried, evidence_out)
         elif parsed.get("escalate") or not parsed.get("answer"):
-            out = escalation(question, f"model escalated: {str(parsed.get('reason', ''))[:160]}", tried, evidence_out)
+            reason = parsed.get("escalate_reason")
+            out = escalation(question, reason if reason in ESCALATE_REASONS else "not_in_docs",
+                             tried, evidence_out)
         else:
             cites = []
             for c in parsed.get("citations") or []:

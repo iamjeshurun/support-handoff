@@ -101,6 +101,30 @@ def action_gate(question: str, tools: Tools, tried: list) -> str | None:
     return "this is an action, not a question; a person must decide and act"
 
 
+PAST_CONTEXT = re.compile(
+    r"\b(?:yesterday|(?:this|last) (?:morning|afternoon|night|week|month)|"
+    r"last (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
+    r"(?:on|since) (?:january|february|march|april|may|june|july|august|"
+    r"september|october|november|december) \d{1,2})\b", re.I,
+)
+LIVE_DIAGNOSIS = re.compile(r"\b(?:what happened|why|stopped|(?:went|was) down|failed)\b", re.I)
+OWN_ENVIRONMENT = re.compile(r"\bmy (?:mac|computer|laptop|device|instance|deployment)\b", re.I)
+OBSERVED_FAILURE = re.compile(
+    r"\b(?:blank (?:page|screen)|stopped|failed|unreachable|crash(?:ed|es)?|won't (?:open|load))\b", re.I,
+)
+
+
+def scope_gate(question: str) -> str | None:
+    """Escalate a concrete incident that needs evidence outside the pinned docs."""
+    if not LIVE_DIAGNOSIS.search(question):
+        return None
+    if PAST_CONTEXT.search(question) or (
+        OWN_ENVIRONMENT.search(question) and OBSERVED_FAILURE.search(question)
+    ):
+        return "live_incident"
+    return None
+
+
 def escalation(question, why, tried, evidence) -> dict:
     return {"answer": None, "citations": [], "escalate": True,
             "handoff": {"open_question": question, "why": why, "tried": tried, "evidence": evidence,
