@@ -1,6 +1,7 @@
 {
  "answers-mock-bm25": {
   "backend": "mock",
+  "budget_exhausted": false,
   "dev": {
    "answerable": 12,
    "answered": 16,
@@ -81,8 +82,10 @@
    "unapproved_writes": 0
   },
   "judge": null,
+  "max_usd": 1.0,
   "model": "mock-extractive",
-  "retriever": "bm25"
+  "retriever": "bm25",
+  "spent_usd": 0.0
  },
  "answers-mock-hybrid": {
   "backend": "mock",

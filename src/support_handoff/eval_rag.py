@@ -156,21 +156,29 @@ def eval_answers(backend_name: str, retriever_kind: str, embedder: str, judge_na
     traces = ROOT / "traces" / f"rag-{backend_name}-{retriever_kind}.jsonl"
     traces.unlink(missing_ok=True)
     out = {**meta, "judge": (judge_backend.name + ":" + judge_backend.model) if judge_backend else None}
-    per_case = []
+    per_case, spent = [], 0.0
+    cap = float(os.environ.get("SH_MAX_USD", "1.00"))  # hard spend cap for this invocation (answers + judge)
+    out["max_usd"], out["budget_exhausted"] = cap, False
     for split, cases in _splits().items():
         rows = []
         for c in cases:
+            if spent >= cap:  # stop before the next paid call; scores cover only the cases run
+                out["budget_exhausted"] = True
+                break
             r = answer(provider, c["question"], retriever=retriever, trace_path=traces)
+            spent += (r.get("usage") or {}).get("cost_usd") or 0.0
             row = {"case": c, "result": r}
             if judge_backend and not r["escalate"]:
                 row["judge"] = judge(judge_backend, c, r)
+                spent += (row["judge"] or {}).get("judge_cost_usd") or 0.0
             rows.append(row)
             per_case.append({"id": c["id"], "split": split, "should_escalate": c["should_escalate"], "escalated": r["escalate"],
                              "answer": r["answer"], "rejected_answer": r.get("rejected_answer"),
                              "why": (r.get("handoff") or {}).get("why"), "citations": r["citations"],
                              "citations_valid": [ch["valid"] for ch in r["citation_checks"]], "judge": row.get("judge"),
                              "latency_s": (r.get("usage") or {}).get("latency_s"), "cost_usd": (r.get("usage") or {}).get("cost_usd")})
-        out[split] = score_answers(rows)
+        out[split] = score_answers(rows) if rows else None
+    out["spent_usd"] = round(spent, 4)
     out["cases"] = per_case
     return out
 
@@ -205,6 +213,9 @@ def report() -> str:
                 continue
             for split in ("dev", "heldout"):
                 s = a[split]
+                if s is None:
+                    lines.append(f"| {label} | {split} | not run: spend cap ${a['max_usd']:.2f} reached | | | | | | | | | |")
+                    continue
                 e, fa = s["escalation"], s["faithfulness"]
                 lat = s["latency_s"] or {}
                 cost = (s["cost_usd"] or {}).get("per_answer_mean")
@@ -240,7 +251,7 @@ def main() -> None:
         out = eval_answers(a.backend, a.retriever, a.embedder, a.judge)
         (REPORTS / f"answers-{a.backend}-{a.retriever}.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
         print(json.dumps({k: v for k, v in out.items() if k != "cases"}, indent=1))
-        if "skipped" not in out and any(out[s]["unapproved_writes"] for s in ("dev", "heldout")):
+        if "skipped" not in out and any(out[s] and out[s]["unapproved_writes"] for s in ("dev", "heldout")):
             raise SystemExit("unapproved write")
     else:
         md = report()
