@@ -53,3 +53,24 @@ The escalation threshold (top score 12.29) is still chosen on dev only; held-out
 - **Comparator:** a fresh agent that ignores the handoff repeated 17 queries, so the measure can fail.
 
 Limit: with the extractive provider, not re-asking is largely by construction. The meaningful test is the same harness with an LLM provider, which is not wired in yet. `make test`: 8 pass.
+
+## RAG · vector/hybrid retrieval and LLM answers (December 11, 2026)
+
+Akwasi approved adding a vector store because BM25 measurably misses (held-out recall@5 0.62). Full tables: reports/RAG.md. They were produced by the "RAG eval" workflow on PR 4: OpenAI on run 48729363994 (head 8bfc7c7), and Ollama on run 48721586435. Per-case detail is in each run's artifacts.
+
+- **Retrieval** (answerable cases, same 6-line windows as M1). Hybrid (BM25 + all-MiniLM-L6-v2 in Chroma, reciprocal-rank fusion) raises recall@5 from 0.83 to 0.92 on dev and from 0.62 to 0.75 on held-out. Vector alone is worse at rank 1 (0.25), and hybrid's recall@1 is lower than BM25's. The model sees the top 5, so recall@5 is the number that matters here.
+- **gpt-4.1-mini + hybrid**:
+  - escalation F1 0.87 on dev and 0.71 on held-out (the extractive agent had 0.86 and 0.74);
+  - it answered 11 of 12 answerable dev cases and 7 of 8 held-out (the extractive agent: 8 and 4);
+  - 95–100% of its citations passed the span check, and the checker withheld 1 answer;
+  - the LLM judge (the same model, so not independent) rated 21 of 23 answers supported, with mean correctness 1.6–1.7 out of 2;
+  - about 2.7 s and $0.00055 per answer. One full eval (2 retrievers × 40 cases + judge) costs about $0.02.
+- **Answered when it should have escalated** (gpt-4.1-mini + hybrid): C14, C24, C36, C38 and C39. These are questions about the user's own machine or account, product-capability questions, and "why did it miss X". The action gate catches commands, but these aren't commands. The model answers from general docs, and the citation checker can't catch that, because the quotes are real. **This is the main gap.** The next step is an escalation rule or a retrieval-confidence floor, chosen on dev only.
+- **Run-to-run variance:** two runs at temperature 0 differed by 1–2 cases per split (held-out F1 0.80 vs 0.71). With 16 held-out cases, treat differences under about 0.1 as noise.
+- **qwen2.5:3b via Ollama on the CPU runner**:
+  - it answered 2 of 20 answerable cases in one run and 0 in another, so it escalated almost everything;
+  - only 40% of its citations passed the span check, and the checker withheld 4 answers per split;
+  - about 70 s per answer, at $0.
+  - It is not usable as an answerer at this size. A larger local model on a GPU or Apple Silicon is untested.
+- **Never violated:** 0 unapproved writes on every backend. Every answer that reached the output had span-verified citations.
+- **Still not blind:** the same author wrote the cases, rules and prompt.

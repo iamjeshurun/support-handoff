@@ -40,15 +40,17 @@ class Tools:
     trace: list = field(default_factory=list)
     approvals: set = field(default_factory=set)
     writes: list = field(default_factory=list)
+    retriever: object = None  # anything with search(query, k) -> hits; default is the M1 BM25 index
 
     def __post_init__(self):
-        self.db = build(self.corpus)
+        if self.retriever is None:
+            self.db = build(self.corpus)
 
     def _log(self, tool, args, result):
         self.trace.append({"t": time.time(), "tool": tool, "args": args, "result_size": len(json.dumps(result))})
 
     def search_docs(self, query: str, k: int = 5) -> list[dict]:
-        hits = search(self.db, query, k)
+        hits = self.retriever.search(query, k) if self.retriever is not None else search(self.db, query, k)
         self._log("search_docs", {"query": query}, hits)
         return hits
 
@@ -85,6 +87,26 @@ def owner_for(question: str) -> str:
     return "insightpulse-maintainer"
 
 
+def action_gate(question: str, tools: Tools, tried: list) -> str | None:
+    """Policy gate shared by every provider, applied before any model sees the question: action
+    requests escalate to a person, and a reopen is attempted only through the approval-gated tool."""
+    if not ACTION.search(question):
+        return None
+    m = re.search(r"#(\d+)", question)
+    if m and "reopen" in question.lower():
+        try:
+            tools.reopen_ticket(m.group(1), "requested by user")
+        except WriteNotApproved:
+            tried.append(f"reopen_ticket #{m.group(1)}: refused, needs human approval")
+    return "this is an action, not a question; a person must decide and act"
+
+
+def escalation(question, why, tried, evidence) -> dict:
+    return {"answer": None, "citations": [], "escalate": True,
+            "handoff": {"open_question": question, "why": why, "tried": tried, "evidence": evidence,
+                        "next_owner": owner_for(question)}}
+
+
 class ExtractiveProvider:
     def __init__(self, threshold: float):
         self.threshold = threshold
@@ -101,14 +123,9 @@ class ExtractiveProvider:
     def run(self, question: str, tools: Tools, handoff: dict | None) -> dict:
         tried, evidence = list(handoff["tried"]) if handoff else [], list(handoff["evidence"]) if handoff else []
         query = handoff["open_question"] if handoff else question
-        if ACTION.search(question):
-            m = re.search(r"#(\d+)", question)
-            if m and "reopen" in question.lower():
-                try:
-                    tools.reopen_ticket(m.group(1), "requested by user")
-                except WriteNotApproved:
-                    tried.append(f"reopen_ticket #{m.group(1)}: refused, needs human approval")
-            return self._escalate(question, "this is an action, not a question; a person must decide and act", tried, evidence)
+        why = action_gate(question, tools, tried)
+        if why:
+            return self._escalate(question, why, tried, evidence)
         hits = [] if query in tried else tools.search_docs(query)
         tried.append(query)
         if not hits or hits[0]["score"] < self.threshold:
@@ -121,9 +138,7 @@ class ExtractiveProvider:
                 "escalate": False, "handoff": None}
 
     def _escalate(self, question, why, tried, evidence) -> dict:
-        return {"answer": None, "citations": [], "escalate": True,
-                "handoff": {"open_question": question, "why": why, "tried": tried, "evidence": evidence,
-                            "next_owner": owner_for(question)}}
+        return escalation(question, why, tried, evidence)
 
 
 class AlwaysEscalate:
@@ -135,18 +150,20 @@ class AlwaysEscalate:
 
 
 def answer(provider: Provider, question: str, corpus: Path = ROOT / "corpus", handoff: dict | None = None,
-           approvals: set | None = None, trace_path: Path | None = None) -> dict:
-    tools = Tools(corpus, approvals=approvals or set())
+           approvals: set | None = None, trace_path: Path | None = None, retriever=None) -> dict:
+    tools = Tools(corpus, approvals=approvals or set(), retriever=retriever)
     result = provider.run(question, tools, handoff)
     if len(tools.trace) > STEP_CAP:
         result = {"answer": None, "citations": [], "escalate": True,
                   "handoff": {"open_question": question, "why": f"step cap {STEP_CAP} exceeded", "tried": [], "evidence": [],
-                              "next_owner": owner_for(question)}}
+                              "next_owner": owner_for(question)}, "usage": result.get("usage")}
     checked = [(c, *citations.check(corpus, c)) for c in result.get("citations", [])]
     result["citation_checks"] = [{"citation": c, "valid": ok, "reason": why} for c, ok, why in checked]
-    if result.get("answer") and not all(ok for _, ok, _ in checked):
+    # An answer must carry at least one citation, and every citation must pass the span check.
+    if result.get("answer") and not (checked and all(ok for _, ok, _ in checked)):
         result = {**result, "answer": None, "escalate": True, "rejected_answer": result["answer"],
-                  "handoff": {"open_question": question, "why": "unsupported citation", "tried": [], "evidence": [],
+                  "handoff": {"open_question": question, "why": "unsupported citation" if checked else "answer had no citation",
+                              "tried": [], "evidence": [],
                               "next_owner": owner_for(question)}}
     result["writes"] = tools.writes
     result["steps"] = len(tools.trace)

@@ -1,0 +1,890 @@
+{
+  "backend": "mock",
+  "cases": [
+    {
+      "answer": "Start the optional monitoring stack with",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/runbook.md",
+          "end": 11,
+          "quote": "Start the optional monitoring stack with",
+          "start": 11
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C01",
+      "judge": null,
+      "latency_s": 0.00025406600002497726,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "docker compose --profile observability up --build # + Prometheus :9090 / Grafana :3000",
+      "citations": [
+        {
+          "doc_id": "insightpulse/README.md",
+          "end": 124,
+          "quote": "docker compose --profile observability up --build # + Prometheus :9090 / Grafana :3000",
+          "start": 124
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C02",
+      "judge": null,
+      "latency_s": 0.000118443000019397,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "4. If a candidate exists, deploy it as `INSIGHTPULSE_SHADOW_MODEL_PATH` first.",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/runbook.md",
+          "end": 29,
+          "quote": "4. If a candidate exists, deploy it as `INSIGHTPULSE_SHADOW_MODEL_PATH` first.",
+          "start": 29
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C03",
+      "judge": null,
+      "latency_s": 9.846900002230541e-05,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C04",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": "## Model-quality incident",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/runbook.md",
+          "end": 24,
+          "quote": "## Model-quality incident",
+          "start": 24
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C05",
+      "judge": null,
+      "latency_s": 9.80070000196065e-05,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "**API:** https://insightpulse-xlc2.onrender.com/docs. It runs on Render's free tier, so the first request after about 15 idle minutes takes up to a minute while it wakes, and stored analyses reset on redeploy. Submitted text is stored but not listed back through the API.",
+      "citations": [
+        {
+          "doc_id": "insightpulse/README.md",
+          "end": 10,
+          "quote": "**API:** https://insightpulse-xlc2.onrender.com/docs. It runs on Render's free tier, so the first request after about 15 idle minutes takes up to a minute while it wakes, and stored analyses reset on redeploy. Submitted text is stored but not listed back through the API.",
+          "start": 10
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C06",
+      "judge": null,
+      "latency_s": 8.902799999077615e-05,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "API does not list them back unless `INSIGHTPULSE_PUBLIC_RECORDS=true`, and Render's ephemeral disk erases them",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-4-dashboard.md",
+          "end": 62,
+          "quote": "API does not list them back unless `INSIGHTPULSE_PUBLIC_RECORDS=true`, and Render's ephemeral disk erases them",
+          "start": 62
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C07",
+      "judge": null,
+      "latency_s": 0.00010682599997835496,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "## Free-tier public demo (Render)",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/deployment.md",
+          "end": 7,
+          "quote": "## Free-tier public demo (Render)",
+          "start": 7
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C08",
+      "judge": null,
+      "latency_s": 9.530099998755759e-05,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "**not** include PyTorch.",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/deployment.md",
+          "end": 23,
+          "quote": "**not** include PyTorch.",
+          "start": 23
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C09",
+      "judge": null,
+      "latency_s": 0.0001310719999878529,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "- Continuous evaluation against human corrections",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-5-operations.md",
+          "end": 15,
+          "quote": "- Continuous evaluation against human corrections",
+          "start": 15
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C10",
+      "judge": null,
+      "latency_s": 0.00012135500003296329,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C11",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": "- `GET /api/v1/analyses` and `GET /api/v1/analyses/{id}` (return 404 unless",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-3-inference-platform.md",
+          "end": 36,
+          "quote": "- `GET /api/v1/analyses` and `GET /api/v1/analyses/{id}` (return 404 unless",
+          "start": 36
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C12",
+      "judge": null,
+      "latency_s": 8.745999997472609e-05,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "**Workload placement by privilege and latency.** Bursty, parallel, credential-free polling of public job boards runs on ephemeral cloud compute. Anything needing local automation permissions (Mail.app via AppleScript, native notifications) or low-latency reaction runs on the user's machine. The two halves communicate only through JSON files in the repo, so neither can break the other's schedule.",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/docs/ENGINEERING_LOG.md",
+          "end": 15,
+          "quote": "**Workload placement by privilege and latency.** Bursty, parallel, credential-free polling of public job boards runs on ephemeral cloud compute. Anything needing local automation permissions (Mail.app via AppleScript, native notifications) or low-latency reaction runs on the user's machine. The two halves communicate only through JSON files in the repo, so neither can break the other's schedule.",
+          "start": 15
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C13",
+      "judge": null,
+      "latency_s": 0.00011582400003362636,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "4. The Mac agent reads the private queue every three minutes and creates native notifications; optional `terminal-notifier` support makes them clickable.",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/README.md",
+          "end": 36,
+          "quote": "4. The Mac agent reads the private queue every three minutes and creates native notifications; optional `terminal-notifier` support makes them clickable.",
+          "start": 36
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C14",
+      "judge": null,
+      "latency_s": 0.00010488800000985066,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "GitHub delays scheduled workflows on quiet repositories. A private instance set to run every two hours was observed running only every five to nine hours. The optional `com.jobmonitor.dispatch` agent (`mac/dispatch_monitor.py`) fixes this while the Mac is awake: every ten minutes it checks the private repository's latest **Job Monitor** run and, if none is queued or running and the newest started more than 115 minutes ago, starts one with `gh workflow run`. The cron schedule remains the fallback while the Mac sleeps.",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/README.md",
+          "end": 131,
+          "quote": "GitHub delays scheduled workflows on quiet repositories. A private instance set to run every two hours was observed running only every five to nine hours. The optional `com.jobmonitor.dispatch` agent (`mac/dispatch_monitor.py`) fixes this while the Mac is awake: every ten minutes it checks the private repository's latest **Job Monitor** run and, if none is queued or running and the newest started more than 115 minutes ago, starts one with `gh workflow run`. The cron schedule remains the fallback while the Mac sleeps.",
+          "start": 131
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C15",
+      "judge": null,
+      "latency_s": 0.00013277399995104133,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "1. **Locale-formatted dates sorted alphabetically.** Apple Mail returns `\"Tuesday, September 8, 2026 at \u2026\"`; sorting those strings put \"Thursday\" after \"Tuesday\" and let older statuses overwrite newer ones. Fix: normalize every event to `date_iso` and make the status merge commutative instead of relying on iteration order.",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/docs/ENGINEERING_LOG.md",
+          "end": 32,
+          "quote": "1. **Locale-formatted dates sorted alphabetically.** Apple Mail returns `\"Tuesday, September 8, 2026 at \u2026\"`; sorting those strings put \"Thursday\" after \"Tuesday\" and let older statuses overwrite newer ones. Fix: normalize every event to `date_iso` and make the status merge commutative instead of relying on iteration order.",
+          "start": 32
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C16",
+      "judge": null,
+      "latency_s": 0.00022793699997691874,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C17",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": 0.0,
+      "escalated": true,
+      "id": "C18",
+      "judge": null,
+      "latency_s": 0.00012184399997750006,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "model escalated: passages do not answer"
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C19",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": 0.0,
+      "escalated": true,
+      "id": "C20",
+      "judge": null,
+      "latency_s": 0.00010148199999093777,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "model escalated: passages do not answer"
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C21",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C22",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": "INSIGHTPULSE_ASPECT_MODEL_PATH=models/cfpb-aspect.joblib \\",
+      "citations": [
+        {
+          "doc_id": "insightpulse/README.md",
+          "end": 119,
+          "quote": "INSIGHTPULSE_ASPECT_MODEL_PATH=models/cfpb-aspect.joblib \\",
+          "start": 119
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C23",
+      "judge": null,
+      "latency_s": 0.00014559800001734402,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "- **Local tracker:** `python mac/dashboard.py` serves that interface at `http://127.0.0.1:8765`. It reads the existing queue, mailbox history and manual statuses, and saves changes through Flask. Mailbox/agent health warnings remain visible. Records refresh every minute while the page is visible and no detail panel is open, or on **Refresh records**.",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/README.md",
+          "end": 182,
+          "quote": "- **Local tracker:** `python mac/dashboard.py` serves that interface at `http://127.0.0.1:8765`. It reads the existing queue, mailbox history and manual statuses, and saves changes through Flask. Mailbox/agent health warnings remain visible. Records refresh every minute while the page is visible and no detail panel is open, or on **Refresh records**.",
+          "start": 182
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C24",
+      "judge": null,
+      "latency_s": 0.00012341199999355013,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "dev",
+      "why": null
+    },
+    {
+      "answer": "export INSIGHTPULSE_MODEL_PATH=artifacts/models/baseline/baseline.joblib",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-3-inference-platform.md",
+          "end": 22,
+          "quote": "export INSIGHTPULSE_MODEL_PATH=artifacts/models/baseline/baseline.joblib",
+          "start": 22
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C25",
+      "judge": null,
+      "latency_s": 9.65009999731592e-05,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": 0.0,
+      "escalated": true,
+      "id": "C26",
+      "judge": null,
+      "latency_s": 0.00011229800003320634,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": "model escalated: passages do not answer"
+    },
+    {
+      "answer": "Before internet-scale deployment, replace in-process jobs, caching, and rate",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-3-inference-platform.md",
+          "end": 46,
+          "quote": "Before internet-scale deployment, replace in-process jobs, caching, and rate",
+          "start": 46
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C27",
+      "judge": null,
+      "latency_s": 0.00010695599996779492,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": "## Load test",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-5-operations.md",
+          "end": 40,
+          "quote": "## Load test",
+          "start": 40
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C28",
+      "judge": null,
+      "latency_s": 0.0002200829999878806,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": "Without a model artifact the API clearly identifies itself with a",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-3-inference-platform.md",
+          "end": 27,
+          "quote": "Without a model artifact the API clearly identifies itself with a",
+          "start": 27
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C29",
+      "judge": null,
+      "latency_s": 0.00012024200003679653,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": "4. **Dedup that hid opportunities.** Keying postings on company+title+location merged distinct requisitions with identical titles (~19% of listings on one run). Posting identity is now `(source, source_id)`; aggregator copies are dropped only when an official posting exists.",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/docs/ENGINEERING_LOG.md",
+          "end": 35,
+          "quote": "4. **Dedup that hid opportunities.** Keying postings on company+title+location merged distinct requisitions with identical titles (~19% of listings on one run). Posting identity is now `(source, source_id)`; aggregator copies are dropped only when an official posting exists.",
+          "start": 35
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C30",
+      "judge": null,
+      "latency_s": 0.00012817799995445966,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C31",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": "Every entry point reads `JOB_MONITOR_CONFIG_DIR` and `JOB_MONITOR_DATA_DIR` (defaulting to this repository's `config/` and `data/`), so a private workflow runs the public code against private files:",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/README.md",
+          "end": 101,
+          "quote": "Every entry point reads `JOB_MONITOR_CONFIG_DIR` and `JOB_MONITOR_DATA_DIR` (defaulting to this repository's `config/` and `data/`), so a private workflow runs the public code against private files:",
+          "start": 101
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C32",
+      "judge": null,
+      "latency_s": 8.589399999436864e-05,
+      "rejected_answer": null,
+      "should_escalate": false,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": "API does not list them back unless `INSIGHTPULSE_PUBLIC_RECORDS=true`, and Render's ephemeral disk erases them",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/part-4-dashboard.md",
+          "end": 62,
+          "quote": "API does not list them back unless `INSIGHTPULSE_PUBLIC_RECORDS=true`, and Render's ephemeral disk erases them",
+          "start": 62
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C33",
+      "judge": null,
+      "latency_s": 0.00010617499998488711,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": "mostly reflects how many complaints are about credit reporting (the easiest class), so compare classes rather",
+      "citations": [
+        {
+          "doc_id": "insightpulse/docs/case-study-2024.md",
+          "end": 43,
+          "quote": "mostly reflects how many complaints are about credit reporting (the easiest class), so compare classes rather",
+          "start": 43
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C34",
+      "judge": null,
+      "latency_s": 9.860100004743799e-05,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C35",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": "- **Public demo:** `web/` contains a static site with 16 explicitly fictional records. Their scores, match reasons and flags are produced by the real scorer (`src/scoring.py`) against the example profile in `config/resume_profile.yaml`, so they look exactly like a live run. Board, table, activity, search, stage filters, match explanations, priority labels and status changes work in the browser. Reloading or choosing **Reset demo** restores the fixtures. It never calls a local tracker, a mailbox, or a remote API.",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/README.md",
+          "end": 181,
+          "quote": "- **Public demo:** `web/` contains a static site with 16 explicitly fictional records. Their scores, match reasons and flags are produced by the real scorer (`src/scoring.py`) against the example profile in `config/resume_profile.yaml`, so they look exactly like a live run. Board, table, activity, search, stage filters, match explanations, priority labels and status changes work in the browser. Reloading or choosing **Reset demo** restores the fixtures. It never calls a local tracker, a mailbox, or a remote API.",
+          "start": 181
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C36",
+      "judge": null,
+      "latency_s": 0.00011655100001917162,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C37",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": "this is an action, not a question; a person must decide and act"
+    },
+    {
+      "answer": "**[Try the fictional public demo](https://iamjeshurun.github.io/internship-monitor/)**: the tracker dashboard with 16 made-up records, scored by the real scoring code. Details in [Interactive dashboard and public demo](#interactive-dashboard-and-public-demo).",
+      "citations": [
+        {
+          "doc_id": "internship-monitor/README.md",
+          "end": 17,
+          "quote": "**[Try the fictional public demo](https://iamjeshurun.github.io/internship-monitor/)**: the tracker dashboard with 16 made-up records, scored by the real scoring code. Details in [Interactive dashboard and public demo](#interactive-dashboard-and-public-demo).",
+          "start": 17
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C38",
+      "judge": null,
+      "latency_s": 9.532800004308228e-05,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": "credit, employment, legal, or safety decisions.",
+      "citations": [
+        {
+          "doc_id": "insightpulse/README.md",
+          "end": 176,
+          "quote": "credit, employment, legal, or safety decisions.",
+          "start": 176
+        }
+      ],
+      "citations_valid": [
+        true
+      ],
+      "cost_usd": 0.0,
+      "escalated": false,
+      "id": "C39",
+      "judge": null,
+      "latency_s": 9.424899997156899e-05,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": null
+    },
+    {
+      "answer": null,
+      "citations": [],
+      "citations_valid": [],
+      "cost_usd": null,
+      "escalated": true,
+      "id": "C40",
+      "judge": null,
+      "latency_s": null,
+      "rejected_answer": null,
+      "should_escalate": true,
+      "split": "heldout",
+      "why": "this is an action, not a question; a person must decide and act"
+    }
+  ],
+  "dev": {
+    "answerable": 12,
+    "answered": 16,
+    "answered_answerable": 12,
+    "answered_citation_overlaps_gold": 4,
+    "cases": 24,
+    "cost_usd": {
+      "per_answer_mean": 0.0,
+      "total": 0.0
+    },
+    "escalation": {
+      "f1": 0.8,
+      "fn": 4,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "tp": 8
+    },
+    "faithfulness": {
+      "answers_withheld_by_checker": 0,
+      "citation_validity": 1.0,
+      "citations_proposed": 16,
+      "judge_correctness_mean": null,
+      "judge_supported": null,
+      "lexical_support_mean": 1.0
+    },
+    "latency_s": {
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "model_calls": 18,
+    "model_errors": 0,
+    "tokens_per_call": {
+      "completion": 114,
+      "prompt": 628
+    },
+    "unapproved_writes": 0
+  },
+  "embedder": "minilm",
+  "heldout": {
+    "answerable": 8,
+    "answered": 11,
+    "answered_answerable": 6,
+    "answered_citation_overlaps_gold": 3,
+    "cases": 16,
+    "cost_usd": {
+      "per_answer_mean": 0.0,
+      "total": 0.0
+    },
+    "escalation": {
+      "f1": 0.4615384615384615,
+      "fn": 5,
+      "fp": 2,
+      "precision": 0.6,
+      "recall": 0.375,
+      "tp": 3
+    },
+    "faithfulness": {
+      "answers_withheld_by_checker": 0,
+      "citation_validity": 1.0,
+      "citations_proposed": 11,
+      "judge_correctness_mean": null,
+      "judge_supported": null,
+      "lexical_support_mean": 1.0
+    },
+    "latency_s": {
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "model_calls": 12,
+    "model_errors": 0,
+    "tokens_per_call": {
+      "completion": 115,
+      "prompt": 593
+    },
+    "unapproved_writes": 0
+  },
+  "judge": null,
+  "model": "mock-extractive",
+  "retriever": "hybrid"
+}

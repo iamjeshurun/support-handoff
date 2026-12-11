@@ -1,0 +1,93 @@
+{
+  "embedder": "minilm",
+  "retrievers": {
+    "bm25": {
+      "build_seconds": 0.01,
+      "dev": {
+        "answerable": 12,
+        "misses_at_5": [
+          "C10",
+          "C13"
+        ],
+        "mrr": 0.833,
+        "query_ms_mean": 0.24,
+        "recall@1": 0.833,
+        "recall@3": 0.833,
+        "recall@5": 0.833
+      },
+      "heldout": {
+        "answerable": 8,
+        "misses_at_5": [
+          "C27",
+          "C28",
+          "C31"
+        ],
+        "mrr": 0.625,
+        "query_ms_mean": 0.21,
+        "recall@1": 0.625,
+        "recall@3": 0.625,
+        "recall@5": 0.625
+      },
+      "name": "bm25"
+    },
+    "hybrid": {
+      "build_seconds": 0.0,
+      "dev": {
+        "answerable": 12,
+        "misses_at_5": [
+          "C10"
+        ],
+        "mrr": 0.554,
+        "query_ms_mean": 182.16,
+        "recall@1": 0.417,
+        "recall@3": 0.667,
+        "recall@5": 0.917
+      },
+      "heldout": {
+        "answerable": 8,
+        "misses_at_5": [
+          "C25",
+          "C31"
+        ],
+        "mrr": 0.594,
+        "query_ms_mean": 176.16,
+        "recall@1": 0.5,
+        "recall@3": 0.625,
+        "recall@5": 0.75
+      },
+      "name": "hybrid:bm25+vector:minilm"
+    },
+    "vector": {
+      "build_seconds": 10.89,
+      "dev": {
+        "answerable": 12,
+        "misses_at_5": [
+          "C01",
+          "C03",
+          "C05",
+          "C06",
+          "C16"
+        ],
+        "mrr": 0.364,
+        "query_ms_mean": 178.71,
+        "recall@1": 0.25,
+        "recall@3": 0.5,
+        "recall@5": 0.583
+      },
+      "heldout": {
+        "answerable": 8,
+        "misses_at_5": [
+          "C25",
+          "C31"
+        ],
+        "mrr": 0.448,
+        "query_ms_mean": 181.88,
+        "recall@1": 0.25,
+        "recall@3": 0.625,
+        "recall@5": 0.75
+      },
+      "name": "vector:minilm"
+    }
+  },
+  "unit": "6-line windows, stride 3 (same as M1)"
+}
