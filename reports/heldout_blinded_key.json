@@ -1,0 +1,66 @@
+{
+ "C25": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C26": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C27": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C28": {
+  "A": "always-escalate",
+  "B": "agent"
+ },
+ "C29": {
+  "A": "always-escalate",
+  "B": "agent"
+ },
+ "C30": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C31": {
+  "A": "always-escalate",
+  "B": "agent"
+ },
+ "C32": {
+  "A": "always-escalate",
+  "B": "agent"
+ },
+ "C33": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C34": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C35": {
+  "A": "always-escalate",
+  "B": "agent"
+ },
+ "C36": {
+  "A": "always-escalate",
+  "B": "agent"
+ },
+ "C37": {
+  "A": "always-escalate",
+  "B": "agent"
+ },
+ "C38": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C39": {
+  "A": "agent",
+  "B": "always-escalate"
+ },
+ "C40": {
+  "A": "always-escalate",
+  "B": "agent"
+ }
+}
