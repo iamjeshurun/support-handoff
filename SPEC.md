@@ -32,6 +32,8 @@ This week ships M1–M3, the study protocol (`study/PROTOCOL.md`) and, subject t
 ## Out of scope
 Vector databases (add only if BM25 measurably misses), fine-tuning, a chat UI.
 
+**Decision, 2026-12-11 (Akwasi):** BM25 measurably misses (held-out recall@5 0.63; 3 of 8 answerable held-out cases never retrieved), so a local vector store (Chroma, all-MiniLM-L6-v2) and BM25+vector hybrid retrieval are added and compared against BM25 in `reports/RAG.md`. The answering model is OpenAI or a local Ollama model behind the same Provider interface (an Anthropic provider can be added the same way). The citation checker and write gate are unchanged and apply to every backend.
+
 ## Interview story
 - **Decision:** explicit escalation plus citation verification, instead of always answering.
 - **Alternative rejected:** always answer with best-effort citations.

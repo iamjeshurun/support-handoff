@@ -1,0 +1,73 @@
+name: RAG eval
+# Offline checks run on every PR. The OpenAI job reads the OPENAI_API_KEY repository secret
+# (Settings -> Secrets and variables -> Actions); without it the job records "skipped".
+# The Ollama job runs a small open model on the CPU runner, so its latency is a floor, not a laptop number.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/chroma, key: chroma-onnx-minilm}
+      - run: pip install pytest "chromadb>=1.0"
+      - run: make test
+      - run: make rag-retrieval
+      - run: make rag BACKEND=mock RETRIEVER=bm25 && make rag BACKEND=mock RETRIEVER=hybrid
+      - uses: actions/upload-artifact@v4
+        with: {name: rag-offline, path: reports/rag/}
+  openai:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: gpt-4.1-mini
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/chroma, key: chroma-onnx-minilm}
+      - run: pip install "chromadb>=1.0"
+      - run: make rag BACKEND=openai RETRIEVER=bm25 JUDGE=openai && make rag BACKEND=openai RETRIEVER=hybrid JUDGE=openai
+      - uses: actions/upload-artifact@v4
+        with: {name: rag-openai, path: reports/rag/answers-openai-*.json}
+  ollama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OLLAMA_MODEL: qwen2.5:3b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/chroma, key: chroma-onnx-minilm}
+      - run: pip install "chromadb>=1.0"
+      - name: Install and start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &) ; sleep 5
+          ollama pull "$OLLAMA_MODEL"
+      - run: make rag BACKEND=ollama RETRIEVER=hybrid
+      - uses: actions/upload-artifact@v4
+        with: {name: rag-ollama, path: reports/rag/answers-ollama-*.json}
+  report:
+    needs: [offline, openai, ollama]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {path: artifacts}
+      - run: mkdir -p reports/rag && find artifacts -name '*.json' -exec cp {} reports/rag/ \;
+      - run: make rag-report && cat reports/RAG.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: rag-report, path: "reports/RAG.md\nreports/rag/"}

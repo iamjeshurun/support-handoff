@@ -4,6 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.12"
 [project.optional-dependencies]
 test = ["pytest>=8"]
+# Local embeddings (all-MiniLM-L6-v2, ONNX) and the local Chroma vector store. No API key needed.
+rag = ["chromadb>=1.0"]
+# Optional: any sentence-transformers model via EMBEDDER=st:<model> (pulls in PyTorch).
+st = ["sentence-transformers>=3"]
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.pytest.ini_options]
