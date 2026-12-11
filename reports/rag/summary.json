@@ -1,0 +1,265 @@
+{
+ "answers-mock-bm25": {
+  "backend": "mock",
+  "dev": {
+   "answerable": 12,
+   "answered": 16,
+   "answered_answerable": 12,
+   "answered_citation_overlaps_gold": 6,
+   "cases": 24,
+   "cost_usd": {
+    "per_answer_mean": 0.0,
+    "total": 0.0
+   },
+   "escalation": {
+    "f1": 0.8,
+    "fn": 4,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "tp": 8
+   },
+   "faithfulness": {
+    "answers_withheld_by_checker": 0,
+    "citation_validity": 1.0,
+    "citations_proposed": 16,
+    "judge_correctness_mean": null,
+    "judge_supported": null,
+    "lexical_support_mean": 1.0
+   },
+   "latency_s": {
+    "mean": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "model_calls": 18,
+   "model_errors": 0,
+   "tokens_per_call": {
+    "completion": 104,
+    "prompt": 579
+   },
+   "unapproved_writes": 0
+  },
+  "embedder": null,
+  "heldout": {
+   "answerable": 8,
+   "answered": 11,
+   "answered_answerable": 6,
+   "answered_citation_overlaps_gold": 3,
+   "cases": 16,
+   "cost_usd": {
+    "per_answer_mean": 0.0,
+    "total": 0.0
+   },
+   "escalation": {
+    "f1": 0.4615384615384615,
+    "fn": 5,
+    "fp": 2,
+    "precision": 0.6,
+    "recall": 0.375,
+    "tp": 3
+   },
+   "faithfulness": {
+    "answers_withheld_by_checker": 0,
+    "citation_validity": 1.0,
+    "citations_proposed": 11,
+    "judge_correctness_mean": null,
+    "judge_supported": null,
+    "lexical_support_mean": 1.0
+   },
+   "latency_s": {
+    "mean": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "model_calls": 12,
+   "model_errors": 0,
+   "tokens_per_call": {
+    "completion": 114,
+    "prompt": 619
+   },
+   "unapproved_writes": 0
+  },
+  "judge": null,
+  "model": "mock-extractive",
+  "retriever": "bm25"
+ },
+ "answers-mock-hybrid": {
+  "backend": "mock",
+  "dev": {
+   "answerable": 12,
+   "answered": 16,
+   "answered_answerable": 12,
+   "answered_citation_overlaps_gold": 4,
+   "cases": 24,
+   "cost_usd": {
+    "per_answer_mean": 0.0,
+    "total": 0.0
+   },
+   "escalation": {
+    "f1": 0.8,
+    "fn": 4,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "tp": 8
+   },
+   "faithfulness": {
+    "answers_withheld_by_checker": 0,
+    "citation_validity": 1.0,
+    "citations_proposed": 16,
+    "judge_correctness_mean": null,
+    "judge_supported": null,
+    "lexical_support_mean": 1.0
+   },
+   "latency_s": {
+    "mean": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "model_calls": 18,
+   "model_errors": 0,
+   "tokens_per_call": {
+    "completion": 114,
+    "prompt": 628
+   },
+   "unapproved_writes": 0
+  },
+  "embedder": "minilm",
+  "heldout": {
+   "answerable": 8,
+   "answered": 11,
+   "answered_answerable": 6,
+   "answered_citation_overlaps_gold": 3,
+   "cases": 16,
+   "cost_usd": {
+    "per_answer_mean": 0.0,
+    "total": 0.0
+   },
+   "escalation": {
+    "f1": 0.4615384615384615,
+    "fn": 5,
+    "fp": 2,
+    "precision": 0.6,
+    "recall": 0.375,
+    "tp": 3
+   },
+   "faithfulness": {
+    "answers_withheld_by_checker": 0,
+    "citation_validity": 1.0,
+    "citations_proposed": 11,
+    "judge_correctness_mean": null,
+    "judge_supported": null,
+    "lexical_support_mean": 1.0
+   },
+   "latency_s": {
+    "mean": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "model_calls": 12,
+   "model_errors": 0,
+   "tokens_per_call": {
+    "completion": 115,
+    "prompt": 593
+   },
+   "unapproved_writes": 0
+  },
+  "judge": null,
+  "model": "mock-extractive",
+  "retriever": "hybrid"
+ },
+ "retrieval": {
+  "embedder": "minilm",
+  "retrievers": {
+   "bm25": {
+    "build_seconds": 0.01,
+    "dev": {
+     "answerable": 12,
+     "misses_at_5": [
+      "C10",
+      "C13"
+     ],
+     "mrr": 0.833,
+     "query_ms_mean": 0.24,
+     "recall@1": 0.833,
+     "recall@3": 0.833,
+     "recall@5": 0.833
+    },
+    "heldout": {
+     "answerable": 8,
+     "misses_at_5": [
+      "C27",
+      "C28",
+      "C31"
+     ],
+     "mrr": 0.625,
+     "query_ms_mean": 0.21,
+     "recall@1": 0.625,
+     "recall@3": 0.625,
+     "recall@5": 0.625
+    },
+    "name": "bm25"
+   },
+   "hybrid": {
+    "build_seconds": 0.0,
+    "dev": {
+     "answerable": 12,
+     "misses_at_5": [
+      "C10"
+     ],
+     "mrr": 0.554,
+     "query_ms_mean": 182.16,
+     "recall@1": 0.417,
+     "recall@3": 0.667,
+     "recall@5": 0.917
+    },
+    "heldout": {
+     "answerable": 8,
+     "misses_at_5": [
+      "C25",
+      "C31"
+     ],
+     "mrr": 0.594,
+     "query_ms_mean": 176.16,
+     "recall@1": 0.5,
+     "recall@3": 0.625,
+     "recall@5": 0.75
+    },
+    "name": "hybrid:bm25+vector:minilm"
+   },
+   "vector": {
+    "build_seconds": 10.89,
+    "dev": {
+     "answerable": 12,
+     "misses_at_5": [
+      "C01",
+      "C03",
+      "C05",
+      "C06",
+      "C16"
+     ],
+     "mrr": 0.364,
+     "query_ms_mean": 178.71,
+     "recall@1": 0.25,
+     "recall@3": 0.5,
+     "recall@5": 0.583
+    },
+    "heldout": {
+     "answerable": 8,
+     "misses_at_5": [
+      "C25",
+      "C31"
+     ],
+     "mrr": 0.448,
+     "query_ms_mean": 181.88,
+     "recall@1": 0.25,
+     "recall@3": 0.625,
+     "recall@5": 0.75
+    },
+    "name": "vector:minilm"
+   }
+  },
+  "unit": "6-line windows, stride 3 (same as M1)"
+ }
+}

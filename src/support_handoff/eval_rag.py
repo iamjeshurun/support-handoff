@@ -245,6 +245,9 @@ def main() -> None:
     else:
         md = report()
         (ROOT / "reports" / "RAG.md").write_text(md)
+        summary = {f.stem: {k: v for k, v in json.loads(f.read_text()).items() if k != "cases"}
+                   for f in sorted(REPORTS.glob("*.json")) if f.stem != "summary"}
+        (REPORTS / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
         print(md)
 
 

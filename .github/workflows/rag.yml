@@ -61,6 +61,9 @@ jobs:
     needs: [offline, openai, ollama]
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,3 +74,25 @@ jobs:
       - run: make rag-report && cat reports/RAG.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: {name: rag-report, path: "reports/RAG.md\nreports/rag/"}
+      - name: Post results on the PR (one comment, updated each run)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "<!-- rag-eval-results -->"
+            cat reports/RAG.md
+            echo
+            echo "<details><summary>Scores as JSON (per-case detail is in the rag-report artifact)</summary>"
+            echo
+            echo '```json'
+            cat reports/rag/summary.json
+            echo '```'
+            echo "</details>"
+            echo
+            echo "_Posted by the RAG eval workflow, run ${{ github.run_id }} on ${{ github.event.pull_request.head.sha }}._"
+          } > comment.md
+          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments?per_page=100" --jq '[.[] | select(.body | startswith("<!-- rag-eval-results -->"))][0].id // empty')
+          if [ -n "$id" ]; then gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@comment.md >/dev/null
+          else gh api "repos/${{ github.repository }}/issues/$PR/comments" -F body=@comment.md >/dev/null; fi
