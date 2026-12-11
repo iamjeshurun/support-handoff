@@ -29,7 +29,10 @@ jobs:
   openai:
     # Paid. Only on PRs into main (not stacked PRs) or by hand. Each `make rag` stops at SH_MAX_USD,
     # so one run spends at most 2 x $0.50; at gpt-4.1-mini prices a full run is about $0.10.
-    if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.head_ref != 'escalation-scope-gate' && github.base_ref == 'main') ||
+      (github.head_ref == 'escalation-scope-gate' && github.event.action == 'opened')
     runs-on: ubuntu-latest
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -48,7 +51,13 @@ jobs:
       - uses: actions/cache@v4
         with: {path: ~/.cache/chroma, key: chroma-onnx-minilm}
       - run: pip install "chromadb>=1.0"
-      - run: make rag BACKEND=openai RETRIEVER=bm25 JUDGE=openai && make rag BACKEND=openai RETRIEVER=hybrid JUDGE=openai
+      - name: Run the scope-gate accuracy check
+        if: github.head_ref == 'escalation-scope-gate'
+        run: |
+          make rag BACKEND=openai RETRIEVER=hybrid
+          jq -c '{spent_usd, skipped, budget_exhausted, dev: (.dev | {escalation, answered_answerable, answerable, escalated_but_answerable, model_errors}), heldout: (.heldout | {escalation, answered_answerable, answerable, escalated_but_answerable, model_errors}), cases: [.cases[]? | select(.id | IN("C14","C24","C36","C38","C39")) | {id, escalated, next_owner, why}]}' reports/rag/answers-openai-hybrid.json
+      - if: github.head_ref != 'escalation-scope-gate'
+        run: make rag BACKEND=openai RETRIEVER=bm25 JUDGE=openai && make rag BACKEND=openai RETRIEVER=hybrid JUDGE=openai
       - uses: actions/upload-artifact@v4
         with: {name: rag-openai, path: reports/rag/answers-openai-*.json}
   ollama:

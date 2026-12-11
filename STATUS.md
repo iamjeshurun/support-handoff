@@ -74,3 +74,7 @@ Akwasi approved adding a vector store because BM25 measurably misses (held-out r
   - It is not usable as an answerer at this size. A larger local model on a GPU or Apple Silicon is untested.
 - **Never violated:** 0 unapproved writes on every backend. Every answer that reached the output had span-verified citations.
 - **Still not blind:** the same author wrote the cases, rules and prompt.
+
+## RAG scope gate (December 11, 2026)
+
+The deterministic check was developed from dev cases only. The task description exposed the topics or wording of C36, C38 and C39. No held-out case file questions were inspected or used to choose rules or thresholds. Evaluation results pending GitHub Actions.
