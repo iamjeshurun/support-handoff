@@ -135,6 +135,7 @@ def score_answers(rows: list[dict]) -> dict:
         "cost_usd": {"per_answer_mean": round(statistics.mean(costs), 6), "total": round(sum(costs), 4)} if costs else None,
         "unapproved_writes": sum(len(r["result"]["writes"]) for r in rows),
         "model_errors": sum((r["result"].get("handoff") or {}).get("why", "").startswith("model call failed") for r in rows),
+        "model_error_samples": sorted({r["result"]["model_error"] for r in rows if r["result"].get("model_error")})[:3],
     }
     return out
 

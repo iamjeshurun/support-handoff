@@ -49,6 +49,11 @@ Reply with one JSON object and nothing else:
 {"answer": string or null, "citations": [...], "escalate": true or false, "reason": short string}"""
 
 
+def redact(text: str) -> str:
+    """Mask anything shaped like an API key before it reaches a trace, report or log."""
+    return re.sub(r"sk-[A-Za-z0-9_\-*]{6,}", "sk-***", text)
+
+
 class BackendUnavailable(RuntimeError):
     pass
 
@@ -217,9 +222,10 @@ class LLMProvider:
         try:
             text, usage = self.backend.complete(messages)
         except Exception as e:  # noqa: BLE001  a failed model call escalates; it never answers
-            tools._log("llm", {"backend": self.backend.name, "error": str(e)[:200]}, {})
+            tools._log("llm", {"backend": self.backend.name, "error": redact(str(e))[:200]}, {})
             out = escalation(question, f"model call failed: {type(e).__name__}", tried, evidence + found[:2])
             out["usage"] = None
+            out["model_error"] = redact(f"{type(e).__name__}: {e}")[:300]
             return out
         tools._log("llm", {"backend": usage.backend, "model": usage.model}, {"chars": len(text)})
         parsed = parse_json(text)
