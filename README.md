@@ -22,3 +22,13 @@ PATH=.venv/bin:$PATH make rag-report                          # -> reports/RAG.m
 ```
 
 The OpenAI key is read only from the `OPENAI_API_KEY` environment variable (locally) or the repository secret of the same name (the "RAG eval" GitHub workflow). It is never written to traces or reports. `OPENAI_MODEL` (default `gpt-4.1-mini`) and `OLLAMA_MODEL` (default `qwen2.5:3b`) pick the models; prices per model are in `src/support_handoff/llm.py`.
+
+## MCP server (ticket tools)
+
+`python -m support_handoff.mcp_server` serves `search_docs`, `read_doc`, `search_logs`, `get_ticket`, `answer_case` and `reopen_ticket` over stdio to any MCP client (Claude Desktop, Cursor, the MCP inspector). `reopen_ticket` keeps the approval gate: it succeeds only for ticket ids a person put in `SH_APPROVED_TICKETS` before starting the server, so a client can't approve its own write. `answer_case` returns only citation-checked answers.
+
+```json
+{"mcpServers": {"support-handoff": {"command": "/path/to/support-handoff/.venv/bin/python",
+  "args": ["-m", "support_handoff.mcp_server"],
+  "env": {"PYTHONPATH": "/path/to/support-handoff/src", "SH_RETRIEVER": "hybrid", "SH_BACKEND": "ollama"}}}}
+```

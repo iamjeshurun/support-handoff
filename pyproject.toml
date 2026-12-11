@@ -8,6 +8,8 @@ test = ["pytest>=8"]
 rag = ["chromadb>=1.0"]
 # Optional: any sentence-transformers model via EMBEDDER=st:<model> (pulls in PyTorch).
 st = ["sentence-transformers>=3"]
+# MCP server exposing the ticket tools (works with mcp 1.x and 2.x).
+mcp = ["mcp>=1.2"]
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.pytest.ini_options]

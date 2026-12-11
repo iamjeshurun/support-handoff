@@ -16,7 +16,7 @@ jobs:
         with: {python-version: "3.12"}
       - uses: actions/cache@v4
         with: {path: ~/.cache/chroma, key: chroma-onnx-minilm}
-      - run: pip install pytest "chromadb>=1.0"
+      - run: pip install pytest "chromadb>=1.0" "mcp>=1.2"
       - run: make test
       - run: make rag-retrieval
       - run: make rag BACKEND=mock RETRIEVER=bm25 && make rag BACKEND=mock RETRIEVER=hybrid
