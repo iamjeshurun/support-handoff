@@ -27,14 +27,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: rag-offline, path: reports/rag/}
   openai:
-    # Main-targeting PRs and manual runs use both retrievers. The scope-gate PR pays only on
-    # opening and on the confirmation revision after the initial measured head.
+    # Main-targeting PRs and manual runs use both retrievers. The scope-gate PR runs one
+    # hybrid evaluation on opening and skips paid calls for later updates.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.head_ref != 'escalation-scope-gate' && github.base_ref == 'main') ||
-      (github.head_ref == 'escalation-scope-gate' &&
-       (github.event.action == 'opened' ||
-        (github.event.action == 'synchronize' && github.event.before == '85e393cb3bec73b8ea03a01907cd10d783fea173')))
+      (github.head_ref == 'escalation-scope-gate' && github.event.action == 'opened')
     runs-on: ubuntu-latest
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
