@@ -2,7 +2,7 @@
   "complete_handoffs": 27,
   "escalated_cases": 27,
   "ignoring_handoff": {
-    "repeated_queries": 17
+    "repeated_queries": 13
   },
   "passed": true,
   "rows": [
@@ -97,8 +97,8 @@
       "ignoring_handoff": {
         "evidence_carried": true,
         "owner_kept": true,
-        "repeated_queries": 1,
-        "searches": 1
+        "repeated_queries": 0,
+        "searches": 0
       },
       "split": "dev",
       "with_handoff": {
@@ -131,8 +131,8 @@
       "ignoring_handoff": {
         "evidence_carried": true,
         "owner_kept": true,
-        "repeated_queries": 1,
-        "searches": 1
+        "repeated_queries": 0,
+        "searches": 0
       },
       "split": "dev",
       "with_handoff": {
@@ -267,8 +267,8 @@
       "ignoring_handoff": {
         "evidence_carried": true,
         "owner_kept": true,
-        "repeated_queries": 1,
-        "searches": 1
+        "repeated_queries": 0,
+        "searches": 0
       },
       "split": "dev",
       "with_handoff": {
@@ -437,8 +437,8 @@
       "ignoring_handoff": {
         "evidence_carried": true,
         "owner_kept": true,
-        "repeated_queries": 1,
-        "searches": 1
+        "repeated_queries": 0,
+        "searches": 0
       },
       "split": "heldout",
       "with_handoff": {

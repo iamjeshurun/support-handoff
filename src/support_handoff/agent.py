@@ -131,6 +131,37 @@ def escalation(question, why, tried, evidence) -> dict:
                         "next_owner": owner_for(question)}}
 
 
+def _dedupe(items: list) -> list:
+    out = []
+    for item in items:
+        if item not in out:
+            out.append(item)
+    return out
+
+
+def _fallback_handoff(question: str, why: str, tools: Tools, handoff: dict | None, result: dict) -> dict:
+    prior_tried = list((handoff or {}).get("tried") or [])
+    result_tried = list(((result.get("handoff") or {}).get("tried")) or [])
+    trace_queries = [
+        t["args"]["query"]
+        for t in tools.trace
+        if t.get("tool") == "search_docs" and isinstance(t.get("args", {}).get("query"), str)
+    ]
+    prior_evidence = list((handoff or {}).get("evidence") or [])
+    handoff_evidence = list(((result.get("handoff") or {}).get("evidence")) or [])
+    result_evidence = list(result.get("evidence") or [])
+    candidate_cites = [
+        c for c in (result.get("citations") or [])
+        if isinstance(c, dict) and (c.get("doc_id") or c.get("quote"))
+    ]
+    return escalation(
+        question,
+        why,
+        _dedupe(prior_tried + result_tried + trace_queries),
+        _dedupe(prior_evidence + handoff_evidence + result_evidence + candidate_cites),
+    )["handoff"]
+
+
 class ExtractiveProvider:
     def __init__(self, threshold: float):
         self.threshold = threshold
@@ -139,7 +170,11 @@ class ExtractiveProvider:
         text = tools.read_doc(hit["doc_id"], hit["start"], hit["end"]) or ""
         words = {w.lower() for w in WORD.findall(question) if len(w) > 2}
         lines = text.splitlines()
-        scored = [(sum(w in line.lower() for w in words), i) for i, line in enumerate(lines) if line.strip()]
+        scored = [
+            (len(words & set(WORD.findall(line.lower()))), i)
+            for i, line in enumerate(lines)
+            if line.strip()
+        ]
         best = max(scored)[1] if scored else 0
         lineno = hit["start"] + best
         return lineno, lineno, lines[best].strip() if lines else ""
@@ -150,6 +185,9 @@ class ExtractiveProvider:
         why = action_gate(question, tools, tried)
         if why:
             return self._escalate(question, why, tried, evidence)
+        scope_reason = scope_gate(question)
+        if scope_reason:
+            return self._escalate(question, scope_reason, tried, evidence)
         hits = [] if query in tried else tools.search_docs(query)
         tried.append(query)
         if not hits or hits[0]["score"] < self.threshold:
@@ -179,16 +217,15 @@ def answer(provider: Provider, question: str, corpus: Path = ROOT / "corpus", ha
     result = provider.run(question, tools, handoff)
     if len(tools.trace) > STEP_CAP:
         result = {"answer": None, "citations": [], "escalate": True,
-                  "handoff": {"open_question": question, "why": f"step cap {STEP_CAP} exceeded", "tried": [], "evidence": [],
-                              "next_owner": owner_for(question)}, "usage": result.get("usage")}
+                  "handoff": _fallback_handoff(question, f"step cap {STEP_CAP} exceeded", tools, handoff, result),
+                  "usage": result.get("usage")}
     checked = [(c, *citations.check(corpus, c)) for c in result.get("citations", [])]
     result["citation_checks"] = [{"citation": c, "valid": ok, "reason": why} for c, ok, why in checked]
     # An answer must carry at least one citation, and every citation must pass the span check.
     if result.get("answer") and not (checked and all(ok for _, ok, _ in checked)):
+        why = "unsupported citation" if checked else "answer had no citation"
         result = {**result, "answer": None, "escalate": True, "rejected_answer": result["answer"],
-                  "handoff": {"open_question": question, "why": "unsupported citation" if checked else "answer had no citation",
-                              "tried": [], "evidence": [],
-                              "next_owner": owner_for(question)}}
+                  "handoff": _fallback_handoff(question, why, tools, handoff, result)}
     result["writes"] = tools.writes
     result["steps"] = len(tools.trace)
     if trace_path:

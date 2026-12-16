@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from support_handoff.agent import ROOT, answer
+from support_handoff.agent import ROOT, ExtractiveProvider, answer
 from support_handoff.citations import span_text
 from support_handoff.llm import LLMProvider, Usage
 
@@ -39,6 +39,15 @@ def test_live_incidents_escalate_before_model(case_id):
     assert result["handoff"]["why"] == "live_incident"
     assert result["handoff"]["next_owner"] == "tracker-maintainer"
     assert backend.calls == []
+    assert result["steps"] == 0
+
+
+@pytest.mark.parametrize("case_id", ["C14", "C24"])
+def test_extractive_provider_escalates_live_incidents_before_search(case_id):
+    result = answer(ExtractiveProvider(threshold=0.0), dev_cases()[case_id]["question"])
+    assert result["escalate"]
+    assert result["handoff"]["why"] == "live_incident"
+    assert result["handoff"]["next_owner"] == "tracker-maintainer"
     assert result["steps"] == 0
 
 

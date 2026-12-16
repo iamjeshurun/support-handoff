@@ -21,7 +21,7 @@ A support investigation agent that answers bounded questions about two of my sys
 | held-out | agent | 0.64 / 0.88 / 0.74 | 4 of 8 | 0 | 0 |
 | held-out | always-escalate | 0.50 / 1.00 / 0.67 | 0 | 0 | 0 |
 
-- **Handoff (M3):** for all 27 escalated cases, a fresh agent given only the handoff repeated 0 of the queries already tried and kept the evidence and owner. A comparator that ignores the handoff repeated 17. With an extractive provider this is largely by construction; the meaningful test is the same harness with an LLM.
+- **Handoff (M3):** for all 27 escalated cases, a fresh agent given only the handoff repeated 0 of the queries already tried and kept the evidence and owner. A comparator that ignores the handoff repeated 13. With an extractive provider this is largely by construction; the meaningful test is the same harness with an LLM.
 - **Leakage, stated plainly:** I wrote the cases and then the escalation rules with all 40 cases in view, so the held-out numbers are not a blind estimate.
 
 Full log of what was verified, and how: [STATUS.md](STATUS.md). Milestones: [SPEC.md](SPEC.md). Grading rubric: [cases/RUBRIC.md](cases/RUBRIC.md).
